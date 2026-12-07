@@ -1,6 +1,12 @@
 
-DATA/users.txt
-secrets.toml
 
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.pytest_cache/
+.DS_Store
+.env
+DATA/app.db
 DATA/users.txt
-secrets.toml
+.streamlit/secrets.toml
+practice/
