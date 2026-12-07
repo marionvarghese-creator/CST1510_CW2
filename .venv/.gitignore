@@ -1,0 +1,16 @@
+# Created by venv; see https://docs.python.org/3/library/venv.html
+gitignore = PROJECT / ".gitignore"
+
+text = gitignore.read_text() if gitignore.exists() else ""
+
+required = ["DATA/users.txt", "secrets.toml"]
+
+for line in required:
+    if line not in text.splitlines():
+        with gitignore.open("a") as f:
+            if text and not text.endswith("\n"):
+                f.write("\n")
+            f.write(line + "\n")
+        text += line + "\n"
+
+print("Updated .gitignore!")
