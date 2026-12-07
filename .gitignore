@@ -1,4 +1,8 @@
-
+.venv/
+venv/
+__pycache__/
+DATA/users.txt
+secrets.toml
 
 .venv/
 __pycache__/
