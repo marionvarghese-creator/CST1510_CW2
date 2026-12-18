@@ -1,23 +1,16 @@
 <div align="center">
 
-# Project Name
+# CST1510 - COVID DATA APP
 
-**One-line description of what the app does and who it is for.**
+**This project is a python based web application that allows users to explore, analyse and manage COVID-19 statistics from different countries using streamlit dashboard**
 
 [![Python](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/)
 [![Streamlit](https://img.shields.io/badge/built%20with-Streamlit-ff4b4b.svg)](https://streamlit.io/)
 
-[Demo Video](https://link-to-video) 
-
-<img src="docs/screenshot-dashboard.png" alt="Dashboard screenshot" width="800">
-
-</div>
-
----
 
 ## About
 
-Two or three sentences: the problem the app solves, who it is for, and the data set it uses (with its source).
+The application retrieves COVID -19 Statistics from the disease.sh API, processes the information using Pandas and stores the records in SQLite database. Users can register , log in, explore country level statistics, view visualizations and manage records
 
 ## Features
 
@@ -36,7 +29,7 @@ Two or three sentences: the problem the app solves, who it is for, and the data 
 | Database | SQLite |
 | Security | bcrypt, Streamlit secrets |
 | Data | pandas, requests |
-| AI | *(e.g. OpenAI / Gemini API)* |
+| AI |  OpenAI |
 
 ## Getting Started
 
@@ -68,7 +61,7 @@ API_KEY = "your-key-here"
 3. Add, edit or delete records.
 4. Open the **Chat AI** page to ask questions about the data.
 
-<img src="docs/screenshot-login.png" alt="Login page" width="400"> <img src="docs/screenshot-chat.png" alt="Chat AI page" width="400">
+
 
 ## Project Structure
 
@@ -112,11 +105,11 @@ To deploy on **Streamlit Community Cloud**:
 
 ## Author
 
-**Your Name** · Student ID · [GitHub](https://github.com/your-username)
+**Marion Varughese** · Student ID:- M01143440 · [GitHub](https://github.com/marionvarghese-creator)
 Built for **CST1510**, Middlesex University.
 
 ## Acknowledgements
 
-- **Data:** *name and link to the data source*
+- **Data:** disease.sh COVID API (https://disease.sh/v3/covid-19/countries)
 - **Libraries:** [requests](https://docs.python-requests.org/en/latest/index.html),  [Streamlit](https://docs.streamlit.io/), [bcrypt](https://pypi.org/project/bcrypt/), [pandas](https://pandas.pydata.org/)
-- **Generative AI:** *state what you used it for, or "Not used"*
+- **Generative AI:** Understanding programming concepts and identifying the code errors
