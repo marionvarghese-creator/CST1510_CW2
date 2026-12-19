@@ -3,12 +3,21 @@ import streamlit as st
 from app_model.db import connect_database
 from app_model.records import count_records, get_all_records, get_columns, search_records
 from app_model.session import require_login
+from covid_analyzer import COVIDDataAnalyzer
 
+df=get_all_records(connect_database())
+analyzer = COVIDDataAnalyzer(df)
 st.set_page_config(page_title="Data", layout="wide")
 require_login()
 
 st.title("Data")
+st.subheader("View and search the COVID-19 country records.")
+st.metric("Total Cases", f"{analyzer.get_total_cases():,}")
+st.metric("Total Deaths", f"{analyzer.get_total_deaths():,}")
+st.metric("Death Rate", f"{analyzer.get_death_rate():.2f}%")
+
 conn = connect_database()
+
 
 try:
     df = get_all_records(conn)
