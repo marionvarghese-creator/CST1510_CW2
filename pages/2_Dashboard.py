@@ -1,5 +1,6 @@
 import streamlit as st
-
+from app_model.schema import create_user_table
+from load_data import ensure_records_loaded
 from app_model.db import connect_database
 from app_model.records import get_all_records
 from app_model.session import require_login
@@ -11,14 +12,22 @@ st.set_page_config(page_title="Dashboard", layout="wide")
 require_login()
 
 st.title("Dashboard")
+
 conn = connect_database()
+
+create_user_table(conn)
+
+loaded, message = ensure_records_loaded(conn)
+
+if not loaded:
+    st.error(message)
+    conn.close()
+    st.stop()
+
 df = get_all_records(conn)
 conn.close()
-full_df = df.copy()
 
-if df.empty:
-    st.info("The database is empty. Run `python load_data.py` in the terminal first.")
-    st.stop()
+full_df = df.copy()
 
 # choose what to look at
 text_columns = list(df.select_dtypes(exclude="number").columns)
@@ -52,18 +61,13 @@ right.bar_chart(df.groupby(category)[value].mean())
 st.subheader(f"Every row: {value}")
 st.line_chart(df[value].reset_index(drop=True))
 
-conn = connect_database()
 
-df = get_all_records(conn)
-if df.empty:
-    st.info("The database is empty. Run `python load_data.py` in the terminal first.")
-    st.stop()
 
 st.subheader("Country Comparison")
 
 comparison = CountryComparison(df)
 
-country_list = df["country"].dropna().unique()
+country_list = full_df["country"].dropna().unique()
 
 country1 = st.selectbox("Select first country", country_list)   
 country2 = st.selectbox("Select second country", country_list, index=1)

@@ -1,5 +1,4 @@
 from pathlib import Path
-from turtle import st
 
 from app_model.db import connect_database
 from app_model.records import count_records, load_csv
@@ -44,22 +43,18 @@ def ensure_records_loaded(conn):
 
     except Exception as error:
         return False, f"Could not load records: {error}"
-
 if __name__ == "__main__":
     conn = connect_database()
-    create_user_table(conn)
-    loaded, message = ensure_records_loaded(conn)
 
-if not loaded:
-    st.warning(message)
+    try:
+        create_user_table(conn)
 
-    csv_file = DATA_FOLDER / "raw.csv"
-    if csv_file.exists():
-        load_csv(conn, csv_file)
-        print(f"Loaded {count_records(conn)} rows into the records table.")
-    else:
-        print("DATA/raw.csv not found - run fetch_data.py first.")
+        loaded, message = ensure_records_loaded(conn)
+        print(message)
 
-    moved = migrate_users_file(conn, DATA_FOLDER / "users.txt")
-    print(f"Moved {moved} user(s) from users.txt into the users table.")
-    conn.close()
+        moved = migrate_users_file(conn, DATA_FOLDER / "users.txt")
+        print(f"Moved {moved} user(s) from users.txt into the users table.")
+
+    finally:
+        conn.close()
+
