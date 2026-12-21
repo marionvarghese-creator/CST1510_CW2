@@ -12,32 +12,47 @@
 
 The application retrieves COVID -19 Statistics from the disease.sh API, processes the information using Pandas and stores the records in SQLite database. Users can register , log in, explore country level statistics, view visualizations and manage records
 
+
 ## Features
 
-- **Secure login** – registration and sign-in with bcrypt-hashed passwords
-- **SQLite database** – full CRUD using parameterised queries
-- **Data page** – filters, metrics and charts built with Streamlit
-- **AI chat page** – ask questions about the data using *(name the AI service)*
-- **External data** – fetched and loaded automatically from *(API / CSV / web)*
+- **Secure authentication** – user registration and login with bcrypt-hashed passwords and session management.
+- **SQLite database** – store and manage COVID-19 records with full CRUD operations using parameterised SQL queries.
+- **COVID-19 data page** – explore country-level statistics using filters, metrics and interactive charts.
+- **Interactive dashboard** – visualise global COVID-19 cases using an interactive Plotly world map.
+- **Country comparison** – compare reported COVID-19 cases and deaths between two countries using the `CountryComparison` class.
+- **CSV report exporter** – generate downloadable country-specific and all-country reports using the `COVIDDataExporter` class.
+- **AI chat assistant** – ask questions about COVID-19 data using Groq AI through the OpenAI-compatible API.
+- **External data integration** – retrieve COVID-19 statistics from the disease.sh API, process them using Pandas and load them into SQLite.
+- **Record management** – add, view, update and delete COVID-19 records through the Streamlit interface.
+- **Automated testing** – use Pytest to test application functionality.
+
+
+
 
 ## Tech Stack
 
 | Area | Tools |
 |---|---|
 | Language | Python 3.11 |
-| Web app | Streamlit |
+| Web App | Streamlit |
 | Database | SQLite |
 | Security | bcrypt, Streamlit secrets |
-| Data | pandas, requests |
-| AI |  OpenAI |
+| Data Processing | Pandas |
+| Data Retrieval | Requests, disease.sh API |
+| Visualisation | Plotly, Matplotlib |
+| AI | Groq, OpenAI Python Client |
+| Testing | Pytest |
+| Version Control | Git, GitHub |
+| Deployment | Streamlit Community Cloud |
+| Development | Jupyter Notebook, IPykernel |
 
-## Getting Started
 
-**Prerequisites:** Python 3.11+ and Git.
+
+**Prerequisites:** Python 3.11+, Git and a Groq API key for the AI assistant.
 
 ```bash
-git clone https://github.com/your-username/your-repo.git
-cd your-repo
+git clone https://github.com/marionvarghese-creator/CST1510_CW2.git
+cd CST1510_CW2
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
@@ -48,43 +63,64 @@ streamlit run main.py
 
 ### Configuration
 
-API keys are stored in `.streamlit/secrets.toml`. **Never commit this file.**
-
+The AI Assistant requires an API key which is stored in `.streamlit/secrets.toml`. **Not to commit**
 ```toml
 API_KEY = "your-key-here"
 ```
-
 ## Usage
 
-1. **Register** a new account and **log in**.
-2. Open the **Data** page to explore, filter and chart the data.
-3. Add, edit or delete records.
-4. Open the **Chat AI** page to ask questions about the data.
+1. **Register** a new account and **log in** securely.
+2. Explore and filter COVID-19 statistics on the **Data** page.
+3. View interactive charts, the world map and country comparisons on the **Dashboard**.
+4. Add, update, view and delete records on the **Manage** page.
+5. Use the **Ask AI** page to ask questions about COVID-19 data.
+6. Export country-specific or complete COVID-19 reports as CSV files.
 
 
 
 ## Project Structure
-
-```text
 CST1510_CW2/
-├── main.py              # Streamlit entry point (login / home)
-├── pages/
-│   ├── 1_Data.py        # Data dashboard and CRUD
-│   └── 2_Chat_AI.py     # AI chat assistant
-├── app_model/
-│   ├── db.py            # Database connection
-│   ├── schema.py        # Table definitions
-│   ├── users.py         # User registration and login
-│   └── records.py       # CRUD functions for records
-├── DATA/                # Raw data and SQLite file
-├── fetch_data.py        # Downloads data from the source
-├── load_data.py         # Cleans data and loads it into SQLite
-├── .streamlit/
-│   └── secrets.toml     # API keys (not committed)
-├── requirements.txt
-├── .gitignore
-└── README.md
-```
+│
+├── .devcontainer/              # Development container settings
+│
+├── .streamlit/                 # Streamlit configuration
+│   ├── config.toml             # Application theme
+│   └── secrets.toml.example    # Example secrets configuration
+│
+├── app_model/                  # Application logic
+│   ├── __init__.py
+│   ├── ai.py                   # AI assistant integration
+│   ├── country_comparison.py   # Country comparison class
+│   ├── covid_data_exporter.py  # CSV report exporter class
+│   ├── db.py                   # Database connection
+│   ├── records.py              # Database CRUD operations
+│   ├── schema.py               # Database table definitions
+│   ├── session.py              # Login session management
+│   └── users.py                # User account operations
+│
+├── DATA/                       # Application data
+│   ├── raw.csv                 # COVID-19 dataset
+│   ├── app.db                  # SQLite database
+│   └── users.txt               # User migration file
+│
+├── pages/                      # Streamlit application pages
+│   ├── 1_Data.py
+│   ├── 2_Dashboard.py
+│   ├── 3_Manage.py
+│   └── 4_Ask_AI.py
+│
+├── tests/                      # Automated tests
+│   └── test_project.py
+│
+├── auth.py                     # Authentication functionality
+├── covid_analyzer.py           # COVID-19 analysis functionality
+├── fetch_data.py               # Downloads external data
+├── load_data.py                # Loads CSV data into SQLite
+├── main.py                     # Application entry point
+├── requirements.txt            # Python dependencies
+├── README.md                   # Project documentation
+└── .gitignore                  # Excluded files
+
 
 ## Security
 
@@ -95,21 +131,17 @@ CST1510_CW2/
 
 ## Deployment (optional)
 
-To deploy on **Streamlit Community Cloud**:
+This application is deployed using **Streamlit Community Cloud**:
+https://cst1510cw2-marionvarughese-covid-data-app.streamlit.app/
 
-1. Push the repository to GitHub.
-2. Create a new app at [share.streamlit.io](https://share.streamlit.io) and select `main.py`.
-3. Paste the contents of `secrets.toml` under *Settings → Secrets*.
-
-*If you do not deploy, delete this section and the Live App link above.*
 
 ## Author
-
 **Marion Varughese** · Student ID:- M01143440 · [GitHub](https://github.com/marionvarghese-creator)
 Built for **CST1510**, Middlesex University.
 
 ## Acknowledgements
 
-- **Data:** disease.sh COVID API (https://disease.sh/v3/covid-19/countries)
-- **Libraries:** [requests](https://docs.python-requests.org/en/latest/index.html),  [Streamlit](https://docs.streamlit.io/), [bcrypt](https://pypi.org/project/bcrypt/), [pandas](https://pandas.pydata.org/)
-- **Generative AI:** Understanding programming concepts and identifying the code errors
+- **Data Source:** [disease.sh COVID-19 API](https://disease.sh/v3/covid-19/countries)
+- **Libraries:** Python, Pandas, Streamlit, Requests, bcrypt, Plotly and Pytest.
+- **AI Integration:** Groq API using the OpenAI-compatible Python client.
+- **Generative AI:** ChatGPT was used for understanding programming concepts, debugging assistance and identifying code errors.
