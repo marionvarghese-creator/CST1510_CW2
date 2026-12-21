@@ -1,8 +1,12 @@
+ipykernel
+matplotlib
+groq
+streamlit>=1.28
+openai>=1.0
+pytest
 requests
 pandas
 bcrypt
-streamlit
-openai
 pytest
 bcrypt
 plotly
