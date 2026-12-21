@@ -6,7 +6,7 @@ from app_model.records import count_records, load_csv
 from app_model.schema import create_user_table
 from app_model.users import migrate_users_file
 import sqlite3
-from load_data import ensure_records_loaded
+
 
 from fetch_data import (
     URL, PARAMS, RECORDS_KEY,

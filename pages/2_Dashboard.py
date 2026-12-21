@@ -3,6 +3,9 @@ import streamlit as st
 from app_model.db import connect_database
 from app_model.records import get_all_records
 from app_model.session import require_login
+from app_model.country_comparison import CountryComparison
+from app_model.covid_data_exporter import COVIDDataExporter
+import plotly.express as px
 
 st.set_page_config(page_title="Dashboard", layout="wide")
 require_login()
@@ -11,6 +14,7 @@ st.title("Dashboard")
 conn = connect_database()
 df = get_all_records(conn)
 conn.close()
+full_df = df.copy()
 
 if df.empty:
     st.info("The database is empty. Run `python load_data.py` in the terminal first.")
@@ -47,3 +51,54 @@ right.bar_chart(df.groupby(category)[value].mean())
 
 st.subheader(f"Every row: {value}")
 st.line_chart(df[value].reset_index(drop=True))
+
+conn = connect_database()
+
+df = get_all_records(conn)
+if df.empty:
+    st.info("The database is empty. Run `python load_data.py` in the terminal first.")
+    st.stop()
+
+st.subheader("Country Comparison")
+
+comparison = CountryComparison(df)
+
+country_list = df["country"].dropna().unique()
+
+country1 = st.selectbox("Select first country", country_list)   
+country2 = st.selectbox("Select second country", country_list, index=1)
+
+if country1 != country2:
+    result   =  comparison.compare_cases(country1, country2)
+    st.dataframe(result)
+
+    st.write("Death rate comparison")
+    st.write(country1, comparison.get_death_rate(country1))
+    st.write(country2, comparison.get_death_rate(country2))
+else:
+    st.warning("Please select two different countries.")
+
+# Building an Interactive World Map
+st.subheader("Interactive COVID-19 World Map")
+
+import plotly.express as px
+map_df = full_df.dropna(subset=["country", "cases"])
+fig = px.choropleth(map_df,locations="country",locationmode="country names",color="cases",hover_name="country",
+                    color_continuous_scale="Blues",title="COVID-19 Cases by Country",labels={"cases": "Total Cases"})
+fig.update_layout(height=550)
+st.plotly_chart(fig, use_container_width=True)
+
+st.subheader("Export COVID-19 Data")
+exporter = COVIDDataExporter(full_df)
+export_option = st.radio("Export Option", ["All Countries", "Single Country"])
+
+if export_option == "All Countries":
+    report=exporter.export_all_countries_report()
+    st.download_button("Export All Countries Report", report.to_csv(index=False), 
+                       file_name="all_countries_report.csv", mime="text/csv")
+
+elif export_option == "Single Country":
+    country = st.selectbox("Select Country", sorted(full_df["country"].dropna().unique()))
+    report = exporter.export_country_report(country)
+    st.download_button("Export Selected Country Report", report.to_csv(index=False), 
+                           file_name=f"{country}_report.csv", mime="text/csv")
