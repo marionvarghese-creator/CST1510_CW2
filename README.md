@@ -50,16 +50,33 @@ The application retrieves COVID -19 Statistics from the disease.sh API, processe
 
 **Prerequisites:** Python 3.11+, Git and a Groq API key for the AI assistant.
 
+
+## Getting Started
+
+**Prerequisites:** Python 3.11+, Git and a Groq API key.
+
+### Installation
+
 ```bash
-git clone https://github.com/marionvarghese-creator/CST1510_CW2.git
+git clone https://github.com/marionvarughese-creator/CST1510_CW2.git
 cd CST1510_CW2
+
 python -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
+
+# Windows
+.venv\Scripts\activate
+
+# macOS / Linux
+source .venv/bin/activate
+
 pip install -r requirements.txt
-python fetch_data.py               # download the data
-python load_data.py                # load it into the database
+
+python fetch_data.py
+python load_data.py
+
 streamlit run main.py
 ```
+
 
 ### Configuration
 
@@ -79,6 +96,10 @@ API_KEY = "your-key-here"
 
 
 ## Project Structure
+
+## Project Structure
+
+```text
 CST1510_CW2/
 │
 ├── .devcontainer/              # Development container settings
@@ -120,6 +141,8 @@ CST1510_CW2/
 ├── requirements.txt            # Python dependencies
 ├── README.md                   # Project documentation
 └── .gitignore                  # Excluded files
+```
+
 
 
 ## Security
