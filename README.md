@@ -95,7 +95,9 @@ API_KEY = "your-key-here"
 
 
 
-## Project Structure
+<h2>Project Structure</h2>
+
+<pre>
 CST1510_CW2/
 │
 ├── .devcontainer/
@@ -135,6 +137,7 @@ CST1510_CW2/
 ├── requirements.txt
 ├── .gitignore
 └── README.md
+</pre>
 
 
 
