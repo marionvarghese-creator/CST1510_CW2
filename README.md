@@ -95,21 +95,18 @@ API_KEY = "your-key-here"
 
 
 
-<h2>Project Structure</h2>
+<h2 align="left">Project Structure</h2>
 
-<pre>
+<pre align="left"><code>
 CST1510_CW2/
 │
 ├── .devcontainer/
-│
 ├── .streamlit/
 │   ├── config.toml
 │   └── secrets.toml.example
-│
 ├── DATA/
 │   ├── raw.csv
 │   └── app.db
-│
 ├── app_model/
 │   ├── __init__.py
 │   ├── ai.py
@@ -120,15 +117,12 @@ CST1510_CW2/
 │   ├── schema.py
 │   ├── session.py
 │   └── users.py
-│
 ├── pages/
 │   ├── 1_Data.py
 │   ├── 2_Dashboard.py
 │   ├── 3_Manage.py
 │   └── 4_Ask_AI.py
-│
 ├── tests/
-│
 ├── auth.py
 ├── covid_analyzer.py
 ├── fetch_data.py
@@ -137,8 +131,7 @@ CST1510_CW2/
 ├── requirements.txt
 ├── .gitignore
 └── README.md
-</pre>
-
+</code></pre>
 
 
 
