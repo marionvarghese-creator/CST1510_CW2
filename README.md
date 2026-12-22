@@ -95,11 +95,10 @@ API_KEY = "your-key-here"
 
 
 
-<h2 align="left">Project Structure</h2>
+## Project Structure
 
-<pre align="left"><code>
+```text
 CST1510_CW2/
-│
 ├── .devcontainer/
 ├── .streamlit/
 │   ├── config.toml
@@ -131,7 +130,7 @@ CST1510_CW2/
 ├── requirements.txt
 ├── .gitignore
 └── README.md
-</code></pre>
+```
 
 
 
