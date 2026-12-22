@@ -102,46 +102,43 @@ API_KEY = "your-key-here"
 ```text
 CST1510_CW2/
 │
-├── .devcontainer/              # Development container settings
+├── .streamlit/
+│   ├── config.toml
+│   └── secrets.toml.example
 │
-├── .streamlit/                 # Streamlit configuration
-│   ├── config.toml             # Application theme
-│   └── secrets.toml.example    # Example secrets configuration
+├── DATA/
+│   ├── raw.csv
+│   └── app.db
 │
-├── app_model/                  # Application logic
+├── app_model/
 │   ├── __init__.py
-│   ├── ai.py                   # AI assistant integration
-│   ├── country_comparison.py   # Country comparison class
-│   ├── covid_data_exporter.py  # CSV report exporter class
-│   ├── db.py                   # Database connection
-│   ├── records.py              # Database CRUD operations
-│   ├── schema.py               # Database table definitions
-│   ├── session.py              # Login session management
-│   └── users.py                # User account operations
+│   ├── ai.py
+│   ├── country_comparison.py
+│   ├── covid_data_exporter.py
+│   ├── db.py
+│   ├── records.py
+│   ├── schema.py
+│   ├── session.py
+│   └── users.py
 │
-├── DATA/                       # Application data
-│   ├── raw.csv                 # COVID-19 dataset
-│   ├── app.db                  # SQLite database
-│   └── users.txt               # User migration file
-│
-├── pages/                      # Streamlit application pages
+├── pages/
 │   ├── 1_Data.py
 │   ├── 2_Dashboard.py
 │   ├── 3_Manage.py
 │   └── 4_Ask_AI.py
 │
-├── tests/                      # Automated tests
-│   └── test_project.py
+├── tests/
 │
-├── auth.py                     # Authentication functionality
-├── covid_analyzer.py           # COVID-19 analysis functionality
-├── fetch_data.py               # Downloads external data
-├── load_data.py                # Loads CSV data into SQLite
-├── main.py                     # Application entry point
-├── requirements.txt            # Python dependencies
-├── README.md                   # Project documentation
-└── .gitignore                  # Excluded files
+├── auth.py
+├── covid_analyzer.py
+├── fetch_data.py
+├── load_data.py
+├── main.py
+├── requirements.txt
+├── .gitignore
+└── README.md
 ```
+
 
 
 
