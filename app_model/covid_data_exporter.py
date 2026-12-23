@@ -5,7 +5,7 @@ class COVIDDataExporter:
 
     def export_country_report(self, country):
         report = self.data[self.data["country"] == country]
-        return report[["country", "cases", "deaths"]]
+        return report[["continent", "country", "population", "cases", "deaths"]]
 
     def export_all_countries_report(self):
-        return self.data[["country", "cases", "deaths"]]
+        return self.data[["continent", "country", "population", "cases", "deaths"]]

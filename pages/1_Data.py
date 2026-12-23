@@ -9,6 +9,7 @@ from load_data import ensure_records_loaded
 from covid_analyzer import COVIDDataAnalyzer
 
 st.set_page_config(page_title="Data", layout="wide")
+
 require_login()
 
 st.title("Data")
@@ -46,19 +47,68 @@ col2.metric("Total Deaths", f"{analyzer.get_total_deaths():,}")
 col3.metric("Death Rate", f"{analyzer.get_death_rate():.2f}%")
 
 
+# Search and Sort Records
+
+# Search and Sort Records
+st.subheader("Search and Sort Records")
+
 left, right = st.columns([1, 2])
-search_column = left.selectbox("Search in column", get_columns(conn))
-search_text = right.text_input("Contains")
 
-if search_text:
-    df = search_records(conn, search_column, search_text)
+search_column = left.selectbox("Search in column",get_columns(conn))
 
+# Country 
+if search_column == "country":
+    options = sorted(df["country"].dropna().unique().tolist())
+    search_text = right.selectbox("Contains",options)
+    df = df[df["country"].astype(str).str.casefold()== str(search_text).casefold()]
+
+# Continent 
+elif search_column == "continent":
+    options = sorted(df["continent"].dropna().unique().tolist())
+
+    search_text = right.selectbox("Contains",options)
+
+    df = df[df["continent"].astype(str).str.casefold()== str(search_text).casefold()]
+
+# Numerical search
+elif search_column in ["cases", "deaths", "population"]:
+
+    search_type = right.selectbox("Search type",["Exact value", "Between"])
+
+    if search_type == "Exact value":
+
+        search_text = right.number_input("Exact value",min_value=0,step=1)
+        df = df[df[search_column] == search_text]
+
+    else:
+        min_value = int(df[search_column].min())
+        max_value = int(df[search_column].max())
+
+        col1, col2 = right.columns(2)
+
+        lower_value = col1.number_input("Minimum value",min_value=0,value=min_value,step=1)
+
+        upper_value = col2.number_input("Maximum value",min_value=0, value=max_value, step=1)
+
+        if lower_value <= upper_value:
+            df = df[(df[search_column] >= lower_value) &(df[search_column] <= upper_value)]
+        else:
+            st.error("Minimum value cannot be greater than maximum value.")
+
+else:
+    search_text = right.text_input("Contains")
+
+    if search_text:
+        df = df[df[search_column].astype(str).str.contains(search_text,case=False,na=False)]
+
+# Sort records
 sort_column = st.selectbox("Sort by", df.columns)
-largest_first = st.checkbox("Largest first", value=True)
-df = df.sort_values(sort_column, ascending=not largest_first)
 
-st.caption(f"Showing {len(df)} of {count_records(conn)} rows")
-st.dataframe(df, hide_index=True)
+largest_first = st.checkbox("Largest first",value=True)
 
+df = df.sort_values(sort_column,ascending=not largest_first)
+
+# Display results
+st.caption(f"Showing {len(df)} records")
+st.dataframe(df,hide_index=True,use_container_width=True)
 conn.close()
-

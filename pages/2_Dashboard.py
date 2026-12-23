@@ -7,9 +7,11 @@ from app_model.session import require_login
 from app_model.country_comparison import CountryComparison
 from app_model.covid_data_exporter import COVIDDataExporter
 import plotly.express as px
+from app_model.session import require_login
 
-st.set_page_config(page_title="Dashboard", layout="wide")
 require_login()
+st.set_page_config(page_title="Dashboard", layout="wide")
+
 
 st.title("Dashboard")
 
@@ -53,13 +55,21 @@ c3.metric(f"Highest {value}", df[value].max())
 
 # charts
 left, right = st.columns(2)
-left.subheader(f"Rows per {category}")
-left.bar_chart(df[category].value_counts())
-right.subheader(f"Average {value} per {category}")
-right.bar_chart(df.groupby(category)[value].mean())
 
-st.subheader(f"Every row: {value}")
-st.line_chart(df[value].reset_index(drop=True))
+left.subheader(f"Top 10 countries by {value}")
+left.bar_chart(
+    df.groupby(category)[value]
+    .sum()
+    .sort_values(ascending=False)
+    .head(10)
+)
+
+right.subheader(f"Average {value} per {category}")
+right.bar_chart(
+    df.groupby(category)[value].mean()
+)
+st.subheader(f"{value} by Country")
+st.line_chart(df.set_index("country")[value])
 
 
 
@@ -94,14 +104,14 @@ st.plotly_chart(fig, use_container_width=True)
 
 st.subheader("Export COVID-19 Data")
 exporter = COVIDDataExporter(full_df)
-export_option = st.radio("Export Option", ["All Countries", "Single Country"])
+export_option = st.radio("Export Option", ["All Countries", "Country"])
 
 if export_option == "All Countries":
     report=exporter.export_all_countries_report()
     st.download_button("Export All Countries Report", report.to_csv(index=False), 
                        file_name="all_countries_report.csv", mime="text/csv")
 
-elif export_option == "Single Country":
+elif export_option == "Country":
     country = st.selectbox("Select Country", sorted(full_df["country"].dropna().unique()))
     report = exporter.export_country_report(country)
     st.download_button("Export Selected Country Report", report.to_csv(index=False), 
