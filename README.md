@@ -96,42 +96,7 @@ API_KEY = "your-key-here"
 
 
 ## Project Structure
-
-```text
-CST1510_CW2/
-├── .devcontainer/
-├── .streamlit/
-│   ├── config.toml
-│   └── secrets.toml.example
-├── DATA/
-│   ├── raw.csv
-│   └── app.db
-├── app_model/
-│   ├── __init__.py
-│   ├── ai.py
-│   ├── country_comparison.py
-│   ├── covid_data_exporter.py
-│   ├── db.py
-│   ├── records.py
-│   ├── schema.py
-│   ├── session.py
-│   └── users.py
-├── pages/
-│   ├── 1_Data.py
-│   ├── 2_Dashboard.py
-│   ├── 3_Manage.py
-│   └── 4_Ask_AI.py
-├── tests/
-├── auth.py
-├── covid_analyzer.py
-├── fetch_data.py
-├── load_data.py
-├── main.py
-├── requirements.txt
-├── .gitignore
-└── README.md
-```
-
+<img width="1500" height="1190" alt="CST1510_CW2_project_structure" src="https://github.com/user-attachments/assets/8526f901-8180-46c3-bd7d-befbb5ed0dac" />
 
 
 ## Security
@@ -141,10 +106,9 @@ CST1510_CW2/
 - API keys are kept in `.streamlit/secrets.toml`, which is listed in `.gitignore`.
 - Protected pages check `st.session_state` and redirect logged-out users to the login page.
 
-## Deployment (optional)
+## Deployment
 
 This application is deployed using **Streamlit Community Cloud**:
-https://cst1510cw2-marionvarughese-covid-data-app.streamlit.app/
 
 
 ## Author
