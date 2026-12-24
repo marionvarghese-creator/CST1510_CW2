@@ -12,6 +12,7 @@
 
 The application retrieves COVID -19 Statistics from the disease.sh API, processes the information using Pandas and stores the records in SQLite database. Users can register , log in, explore country level statistics, view visualizations and manage records
 
+The application is designed to make COVID-19 information more organised, accessible and easier to understand for the general public.
 
 ## Features
 
@@ -50,40 +51,54 @@ The application retrieves COVID -19 Statistics from the disease.sh API, processe
 
 **Prerequisites:** Python 3.11+, Git and a Groq API key for the AI assistant.
 
-
-## Getting Started
-
-**Prerequisites:** Python 3.11+, Git and a Groq API key.
-
 ### Installation
 
-```bash
-git clone https://github.com/marionvarughese-creator/CST1510_CW2.git
-cd CST1510_CW2
+**1. Clone the repository**
 
-python -m venv .venv
+    git clone https://github.com/marionvarghese-creator/CST1510_CW2.git
+    cd CST1510_CW2
 
-# Windows
-.venv\Scripts\activate
+**2. Create a virtual environment**
 
-# macOS / Linux
-source .venv/bin/activate
+    python -m venv .venv
 
-pip install -r requirements.txt
+**3. Activate the virtual environment**
 
-python fetch_data.py
-python load_data.py
+Windows:
 
-streamlit run main.py
-```
+    .venv\Scripts\activate
 
+macOS / Linux:
 
-### Configuration
+    source .venv/bin/activate
 
-The AI Assistant requires an API key which is stored in `.streamlit/secrets.toml`. **Not to commit**
-```toml
-API_KEY = "your-key-here"
-```
+**4. Install dependencies**
+
+    pip install -r requirements.txt
+
+**5. Collect and load COVID-19 data**
+
+    python fetch_data.py
+    python load_data.py
+
+**6. Run the application**
+
+    streamlit run main.py
+
+## Configuration
+
+The Ask AI feature requires a Groq API key.
+
+Create a file named `secrets.toml` inside the `.streamlit` folder:
+
+    AI_API_KEY = "your-api-key"
+
+Replace the example value with your own API key.
+
+**Important:** Never upload your actual API key or `secrets.toml` file to GitHub. Keep it excluded through `.gitignore`.
+
+For Streamlit Community Cloud, add the secret through the application's settings.
+
 ## Usage
 
 1. **Register** a new account and **log in** securely.
@@ -96,15 +111,30 @@ API_KEY = "your-key-here"
 
 
 ## Project Structure
-<img width="1500" height="1190" alt="CST1510_CW2_project_structure" src="https://github.com/user-attachments/assets/8526f901-8180-46c3-bd7d-befbb5ed0dac" />
+<img width="361" height="707" alt="image" src="https://github.com/user-attachments/assets/e1678ab3-b057-4799-a222-8e9291087adc" />
 
+
+## Testing
+
+The application uses Pytest to test important functionality, including:
+
+- User registration and login.
+- Incorrect password handling.
+- Duplicate username prevention.
+- Password hashing.
+- Adding, updating and deleting records.
+- Database operations.
+
+Run the tests using:
+
+    pytest -v
 
 ## Security
 
-- Passwords are hashed and salted with **bcrypt**; plain-text passwords are never stored.
-- All SQL uses **parameterised queries** to prevent SQL injection.
-- API keys are kept in `.streamlit/secrets.toml`, which is listed in `.gitignore`.
-- Protected pages check `st.session_state` and redirect logged-out users to the login page.
+- Passwords are hashed and salted using bcrypt.
+- Parameterised SQL queries help prevent SQL injection.
+- API keys are stored in `.streamlit/secrets.toml` and excluded from GitHub.
+- Protected pages check authentication using `st.session_state`.
 
 ## Deployment
 
